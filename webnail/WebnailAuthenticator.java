@@ -4,8 +4,8 @@ import org.bzdev.ejws.*;
 
 
 public class WebnailAuthenticator extends EjwsBasicAuthenticator {
-    public WebnailAuthenticator(String password) {
-	super("webnail");
+    public WebnailAuthenticator(EmbeddedWebServer ews, String password) {
+	super(ews, "webnail");
 	Set<String> roles = Set.of("writer");
 	add("main", password, roles);
 	add("remote", "remote", Set.of("remote"));

@@ -1484,7 +1484,7 @@ public class Webnail {
 						 HttpMethod.HEAD,
 						 HttpMethod.OPTIONS,
 						 HttpMethod.TRACE),
-			new WebnailAuthenticator(password),
+			new WebnailAuthenticator(ews, password),
 			false, false, true);
 	    } catch (Exception e) {
 		e.printStackTrace();
