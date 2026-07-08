@@ -249,6 +249,40 @@ handle an arbitrarily large number of users.  Besides installing the WAR
 file, authentication should be enabled with the roles described above
 if multiple browsers will show the same slideshow at the same time.
 
+<h2><a name="startServer"></a>Starting a server using webnail</h3>
+
+<p> Webnail can start an embedded web server and launch a browser
+  to view images or run a slideshow. To configure the server,
+  <OL>
+    <LI> select the <STRONG>HTTP Port</STRONG> menu item in the
+      <STRONG>File</STRONG> menu and set the TCP port to use. A
+      typical value is 8080 as one typically needs system privileges
+      to use port 80.
+    <LI> select the <STRONG>Password</STRONG> menu item in the
+      <STRONG>File</STRONG> menu and set a password. The password is
+      optional. When present, the server will be configured with three
+      login accounts: <STRONG>main</STRONG> using the password provided,
+      <STRONG>remote</STRONG> with the password<STRONG>remote</STRONG>,
+      and <STRONG>standalone</STRONG> with the password
+      <STRONG>standalone</STRONG>. When the account <STRONG>main</STRONG>
+      is used, the client's browser will display a slideshow and other
+      clients using the account <STRONG>remote</STRONG> will display the
+      same slides in the same order and at the same time.  For the
+      account <STRONG>standalone</STRONG>, a slideshow will run
+      independently. If no password is provided, the behavior is the same
+      as for the <STRONG>standalone</STRONG> account.
+    <LI> In the main webnail window, set the output file type to either
+      <STRONG>Web Dir.</STRONG>, <STRONG>Web Zip,</STRONG>,
+      <STRONG>Web-Archive Dir.</STRONG>, or <STRONG>Web-Archive</STRONG>.
+    <LI> In the main webnail window, enter the output file or directory
+      name. The file or directory should be created using webnail and have
+      the extension required for webnail's output file type.
+    <LI> Finally, select the <STRONG>Start HTTP Server</STRONG> menu item
+      from the <STRONG>File</STRONG> menu.
+  </OL>
+  To stop the server, select the <STRONG>Stop HTTP Server</STRONG> menu item
+  from the <STRONG>File</STRONG> menu.
+
 <h1><a name="gui"></a>Running webnail with a GUI</h1>
 
 <p>To run Webnail with a Graphical User Interface
@@ -314,12 +348,16 @@ This window contains a menu bar and a number of controls.
 	restart Firefox. To make this easier,
 	<strong>webnail</strong> copies the URL to the system
 	clipboard when the server starts.
-      <li><var>start HTTP Server</var> to start the HTTP server.  In a
-	desktop environment, this option will also open a browser
+      <li><var>start HTTP Server</var> to start the HTTP server.
+	This menu item will not be active if an output file or directory
+	is not provided in the main webnail window, in which case it must
+	be a zip file, a directory, or a web archive that was created by
+	<strong>webnail</strong>. A port must also be set.
+	In a desktop environment, this option will also open a browser
 	window. Javascript must be enabled. Some versions of Firefox
 	such as 98.0.1 can behave erratically with this option: if
-	Firefox is not already running, the browser window that
-	<strong>webnail</strong> opens may not show either the
+	Firefox is not already running, the browser window
+	that <strong>webnail</strong> opens may not show either the
 	slideshow controls or a message indicating that scripting has
 	to be enabled.  If this happens, reloading the page may
 	restore the normal behavior.  Another thing to try is to push
@@ -2024,5 +2062,5 @@ https://github.com/BillZaumen/webnail/tree/main/docker
  -->
 <!--  LocalWords:  Makefile wtzbzdev DockerHub Dockerfile monospace
  -->
-<!--  LocalWords:  BLOCKQUOTE
+<!--  LocalWords:  BLOCKQUOTE webnail's
  -->

@@ -638,12 +638,24 @@ public class Gui {
 	startHTTP.addActionListener(evnt1 -> {
 		try {
 		    if (ews == null) {
+			System.out.println("opening browser");
 			ews = Webnail.openBrowser(ofntf.getText().trim(),
 						  port, pword);
+			System.out.println("no startException");
 			stopHTTP.setEnabled(true);
 			startHTTP.setEnabled(false);
 		    }
 		} catch (Exception startException) {
+		    System.out.println("got here");
+		    System.out.flush();
+		    if (ews != null) {
+			// shouldn't happen, but just in case
+			try {
+			    ews.shutdown(1);
+			} catch (Exception e) {
+			}
+			ews = null;
+		    }
 		    SwingErrorMessage.display(startException);
 		    showConsole();
 		}
